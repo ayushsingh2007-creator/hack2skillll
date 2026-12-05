@@ -10,10 +10,13 @@ This is a static site plus a Vercel Node function. It has no app dependencies.
 
 1. Copy `.env.example` to `.env.local` and add your private API key there.
 2. Run `npm run dev` to preview through Vercel's local runtime.
+3. Add `GEMINI_API_KEY` as a server-side environment variable in the Vercel project. Never put the key in `app.js` or other browser files.
+4. Optional: set `GEMINI_MODEL` to a model available to your API key. The default is `gemini-3.8-flash`.
+5. Deploy this folder to Vercel. The `/api/tutor` function is in `api/tutor.js`.
 
-1. Add `GEMINI_API_KEY` as a server-side environment variable in the Vercel project. Never put the key in `app.js` or other browser files.
-2. Optional: set `GEMINI_MODEL` to a model available to your API key. The default is `gemini-3.8-flash`.
-3. Deploy this folder to Vercel. The `/api/tutor` function is in `api/tutor.js`.
+## Automated tests
+
+Run `npm test` with Node.js 18 or newer. The built-in Node test runner checks the tutor API's method and API-key handling, successful response normalization, rate-limit fallback, malformed model output, and provider network errors. The tests mock Gemini requests, so they do not need a real API key or make network calls.
 
 ## Tutoring flow
 
