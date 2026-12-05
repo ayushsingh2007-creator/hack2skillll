@@ -22,11 +22,27 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return res.status(503).json({ error: "AI tutor is not configured yet. Add GEMINI_API_KEY to the server environment." });
   try {
-    const body = req.body || {};
-    const message = typeof body.message === "string" ? body.message.slice(0, 1200) : "";
+    const body = req.body;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return res.status(400).json({ error: "Invalid request." });
+    }
+    if (typeof body.message !== "string") {
+      return res.status(400).json({ error: "Message must be text." });
+    }
+    if (body.message.length > 1200) {
+      return res.status(413).json({ error: "Message is too long." });
+    }
+    const message = body.message;
     const turn = Math.max(1, Math.min(3, Number(body.turn) || 1));
     const hintCount = Math.max(0, Math.min(2, Number(body.hintCount) || 0));
-    const history = Array.isArray(body.history) ? body.history.slice(-6).map(item => ({ learner: String(item.learner || "").slice(0, 1200), tutor: String(item.tutor || "").slice(0, 700) })) : [];
+    const history = Array.isArray(body.history)
+      ? body.history.slice(-6)
+          .filter(item => item && typeof item === "object" && !Array.isArray(item))
+          .map(item => ({
+            learner: typeof item.learner === "string" ? item.learner.slice(0, 1200) : "",
+            tutor: typeof item.tutor === "string" ? item.tutor.slice(0, 700) : ""
+          }))
+      : [];
     const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
@@ -34,7 +50,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: [{ role: "user", parts: [{ text: JSON.stringify({ turn, hintsAlreadyGiven: hintCount, clarificationAlreadyUsed: Boolean(body.clarificationUsed), previousTurns: history.slice(0, -1), latestLearnerMessage: message }) }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+        generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 350 }
       })
     });
     const result = await response.json();
