@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="A patient AI tutor that helps you discover binary search, one step at a time.">
+  <title>Midpoint — Learn by finding the path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Midpoint home"><span class="brand-mark">m</span><span>midpoint<span class="brand-dot">.</span></span></a>
+    <div class="topbar-right"><span class="session-label"><i></i> Guided practice</span><button class="icon-button" id="reset-top" type="button" aria-label="Start a new run" title="Start a new run">↻</button></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AI LEARNING COMPANION</div>
+      <h1>Find the answer.<br><span>Understand the path.</span></h1>
+      <p>Think it through, one comparison at a time. Your tutor will guide you with questions and hints.</p>
+    </section>
+
+    <section class="progress-card" aria-label="Run progress">
+      <div class="progress-top"><div><span class="progress-title">YOUR PRACTICE RUN</span><span id="run-status" class="run-status">In progress</span></div><span class="progress-step" id="step-label">Ready when you are</span></div>
+      <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-icon turn-icon">↗</span><span><b id="turn-count">0</b><small>of 3 turns</small></span></div>
+        <div class="stat"><span class="stat-icon hint-icon">✳</span><span><b id="hint-count">0</b><small>of 2 hints</small></span></div>
+        <div class="stat"><span class="stat-icon clarify-icon">?</span><span><b id="clarify-count">0</b><small>of 1 question</small></span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Binary Search practice">
+      <div class="left-column">
+        <article class="card problem-card">
+          <div class="card-kicker"><span class="kicker-icon">01</span> TODAY'S CHALLENGE <span class="level-tag">BINARY SEARCH</span></div>
+          <h2>Can you find <span class="target-pill">31</span>?</h2>
+          <p class="problem-copy">This array is already sorted. Explain how Binary Search narrows it down to the target.</p>
+          <div class="array-panel">
+            <div class="array-topline"><span>Sorted array</span><span class="array-note">zero-based index</span></div>
+            <div class="array-grid" id="array-grid" aria-label="Array values with their zero-based indices"></div>
+            <div class="array-hint"><span class="spark">✳</span> Each step can remove half the search range.</div>
+          </div>
+          <div class="checklist-title">Your explanation should cover</div>
+          <ol class="checklist">
+            <li><span>1</span> Starting values of <code>low</code> and <code>high</code></li>
+            <li><span>2</span> Each <code>mid</code> index and its array value</li>
+            <li><span>3</span> How the search range changes each time</li>
+            <li><span>4</span> The final index where 31 is found</li>
+            <li><span>5</span> The number of middle elements inspected</li>
+          </ol>
+        </article>
+
+        <details class="card concept-card" open>
+          <summary><span class="concept-symbol">✦</span><span><small>YOUR POCKET GUIDE</small><b>Binary Search, simply</b></span><span class="chevron">⌄</span></summary>
+          <div class="concept-content">
+            <p>On a <strong>sorted</strong> array, check the middle element. If the target is bigger, keep the right half; if it is smaller, keep the left half.</p>
+            <div class="formula"><span>middle index</span><code>floor((low + high) / 2)</code></div>
+            <div class="concept-foot"><span><b>low</b> = first possible index</span><span><b>high</b> = last possible index</span></div>
+          </div>
+        </details>
+      </div>
+
+      <section class="card tutor-card" aria-label="Tutoring conversation">
+        <div class="tutor-head"><div class="tutor-avatar"><span>m</span><i></i></div><div><h2>Your thinking space</h2><p>Patient help, never a rushed answer</p></div><span class="ai-badge"><i></i> AI TUTOR</span></div>
+        <div class="chat-log" id="chat-log" aria-live="polite" aria-relevant="additions text">
+          <div class="message tutor-message"><div class="message-label"><span class="mini-avatar">m</span> MIDPOINT <time>JUST NOW</time></div><div class="bubble">Hi! Let’s work out how Binary Search finds <strong>31</strong> in the array. What would you check first?</div></div>
+        </div>
+        <div id="summary-panel" class="summary-panel" hidden></div>
+        <form id="answer-form" class="answer-form">
+          <label for="learner-input">YOUR EXPLANATION</label>
+          <textarea id="learner-input" rows="4" placeholder="Start with the first low and high values…" maxlength="1200" aria-describedby="input-help"></textarea>
+          <div class="input-footer"><span id="input-help">No need to be perfect. Your tutor will help you think it through.</span><span id="char-count">0 / 1200</span></div>
+          <div class="action-row"><button class="solution-button" type="button" id="show-solution">Show solution</button><button class="submit-button" type="submit" id="submit-button"><span>Send my thinking</span><span class="send-arrow">↗</span></button></div>
+        </form>
+        <div class="tutor-foot"><span class="lock-icon">⌑</span> No account needed. Avoid entering personal information.</div>
+      </section>
+    </section>
+
+    <footer class="page-footer"><span>Small steps. Real understanding.</span><span>ONE IDEA AT A TIME <i>✳</i></span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
