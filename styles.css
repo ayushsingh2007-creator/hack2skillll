@@ -3,3 +3,5 @@
 @media(max-width:800px){.shell{max-width:620px;padding-top:32px}.workspace{grid-template-columns:1fr}.tutor-card{min-height:430px}.chat-log{min-height:230px}.progress-card{padding:16px}.problem-card{padding:19px}.page-footer{margin-bottom:10px}}
 @media(max-width:460px){.topbar{height:60px;padding:0 16px}.shell{padding:28px 14px 20px}.intro h1{font-size:36px}.intro p{font-size:12px}.progress-card{padding:14px}.stat-row{justify-content:space-between;gap:7px}.stat{gap:6px}.stat-icon{width:22px;height:22px}.stat small{font-size:9px}.progress-title{font-size:9px;margin-right:6px}.progress-step{font-size:9px}.checklist{grid-template-columns:1fr}.array-grid{gap:3px}.array-value{height:34px;font-size:10px}.array-index{font-size:7px}.problem-card{padding:16px}.tutor-head{padding:14px}.chat-log{padding:14px}.input-footer{font-size:7px}.page-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+:focus-visible{outline:3px solid #243dc2;outline-offset:3px}
